@@ -1349,3 +1349,4 @@
 // Enhance CLI command parsing – 2026-12-26 15:00:00
 // Improve multi-format media extraction logic – 2026-12-27 15:00:00
 // Improve multi-format media extraction logic – 2026-12-28 15:00:00
+// Refactor downloader retry mechanism – 2026-12-29 15:00:00
