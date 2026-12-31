@@ -1,162 +1,42 @@
-# yt-grab
+<p align="center">
+  <img src="assets/icon.svg" alt="Stash icon" width="128" height="128" />
+</p>
 
-yt-grab is a fast, cross-platform media downloader and automation-oriented CLI written in Go.
-It delegates extraction to `yt-dlp` and focuses on a clean command interface, reliable orchestration, and scriptability.
+<h1 align="center">stash</h1>
 
-## Features
+<p align="center">
+  A clean, lightweight desktop app for saving online videos and audio right to your computer.
+</p>
 
-- `grab`, `audio`, and `playlist` subcommands
-- Config support via `~/.ytgrab.yaml`
-- Dependency diagnostics via `doctor`
-- Cross-platform output path defaults
-- Explicit wrapper around `yt-dlp` (no scraping reimplementation)
+---
 
-## Installation
+## Why Stash?
 
-### Prerequisites
-- Go 1.22+
-- `yt-dlp` in `PATH`
-- `ffmpeg` in `PATH` (recommended for merges/conversion)
+Most video downloaders are cluttered with ads, pop-ups, broken websites, or confusing menus. **Stash** gives you a fast, distraction-free desktop experience that stays out of your way and gets your media saved in seconds.
 
-### Build
+- **Clean & Focused** — Paste a link, pick Video or Audio, and hit Download.
+- **No Browser Clutter** — Runs directly on your desktop with no websites, pop-ups, or accounts required.
+- **Private & Local** — Everything stays on your computer. Your links and downloads never pass through a third-party website.
+- **Remembers Your Preferences** — Stash keeps track of your favorite folder, mode, and quality settings so you don't have to set them up every time.
 
-```bash
-go build -o yt-grab ./cmd/yt-grab
-```
+## What You Can Do
 
-## Django Frontend
+- **Works with YouTube & Facebook** — Save YouTube videos, playlists, and Shorts as well as Facebook videos and Reels.
+- **Save Videos in Your Preferred Quality** — Choose between 1080p MP4, 720p MP4, or Audio-only MP3.
+- **Extract Audio Only** — Turn any video into a clean MP3 file — great for podcasts, lectures, and music.
+- **Single Video or Full Playlist** — Pick individual videos from a playlist or grab the whole set with a live split-screen queue.
+- **Built-in Library** — Keep track of everything you've saved and open your downloads folder in one click.
+- **Live Progress & Cancel Anytime** — Watch your download progress, pause or cancel playlists, and retry any failed download in one click.
 
-A Django landing page is available in [frontend/](frontend/) and styled to match the referenced hero-card design.
-It also includes a working download form:
+## How to Use Stash
 
-- Paste just the link for video download
-- Paste `link --audio` to download audio
+1. **Open Stash** on your desktop.
+2. **Paste a link** into the URL box at the top.
+3. **Choose Video or Audio** and select your preferred quality or audio format.
+4. **Pick your output folder** (or keep your default `Downloads/Stash` folder).
+5. **Click Download** and watch it save directly to your computer.
+6. **Click Open** to jump straight to your saved file.
 
-### Run locally
+## Responsible Use
 
-```bash
-cd frontend
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-python manage.py migrate
-python manage.py runserver
-```
-
-Open `http://127.0.0.1:8000/`.
-
-### Windows (PowerShell)
-
-PowerShell does not run executables from the current folder unless you prefix with `./` (or `\.\`).
-
-```powershell
-go build -o yt-grab.exe ./cmd/yt-grab
-.\yt-grab.exe --help
-```
-
-To use `yt-grab` directly without `\.\`, install it to a folder in `PATH` (for example `$env:USERPROFILE\go\bin`).
-
-Quick installer (build + PATH setup):
-
-```powershell
-.\install.ps1
-```
-
-Install with dependencies (`yt-dlp` and `ffmpeg`) using winget:
-
-```powershell
-.\install.ps1 -InstallDeps
-```
-
-Optional custom install directory:
-
-```powershell
-.\install.ps1 -InstallDir "$env:USERPROFILE\bin"
-```
-
-Windows default download folder is:
-
-```text
-C:\Users\<YourUser>\Downloads\YtGrab
-```
-
-Example:
-
-```powershell
-.\yt-grab.exe https://youtu.be/8ekJMC8OtGU --output "$env:USERPROFILE\Downloads\YtGrab"
-```
-
-If dependencies are missing:
-
-```powershell
-winget install yt-dlp.yt-dlp
-winget install Gyan.FFmpeg
-```
-
-## Usage
-
-```bash
-yt-grab [--config ~/.ytgrab.yaml] [--plain-output] <url> [--audio] [--quality best|worst|720p|1080p] [--output DIR]
-```
-
-Also supported:
-
-```bash
-yt-grab [--config ~/.ytgrab.yaml] <command> [flags]
-```
-
-### Quick examples
-
-- `yt-grab https://youtu.be/8ekJMC8OtGU`
-- `yt-grab https://youtu.be/8ekJMC8OtGU --audio`
-- `yt-grab https://youtu.be/8ekJMC8OtGU --quality 1080p`
-- `yt-grab https://youtu.be/8ekJMC8OtGU --quality best --output ~/Downloads`
-- `yt-grab --plain-output https://youtu.be/8ekJMC8OtGU`
-
-### Commands
-
-- `yt-grab grab <url> [--output DIR] [--format FORMAT] [--max-res 1080] [--quality best|worst|720p|1080p]`
-- `yt-grab audio <url> [--output DIR] [--format mp3|aac|wav]`
-- `yt-grab playlist <url> [--output DIR] [--flat]`
-- `yt-grab config init|view`
-- `yt-grab doctor`
-- `yt-grab version`
-
-## Config
-
-Create defaults:
-
-```bash
-yt-grab config init
-```
-
-Default config path: `~/.ytgrab.yaml`
-
-Example:
-
-```yaml
-output_dir: ~/Downloads
-format: bestvideo+bestaudio/best
-audio_format: mp3
-max_resolution: 1080
-yt_dlp_path: ""
-```
-
-Windows example:
-
-```yaml
-output_dir: C:\Users\YourUser\Downloads\YtGrab
-format: bestvideo+bestaudio/best
-audio_format: mp3
-max_resolution: 1080
-yt_dlp_path: ""
-```
-
-Config precedence:
-
-`command flags > env vars > config file > defaults`
-
-## Notes
-
-- yt-grab does not bypass DRM/paywalls.
-- Users are responsible for complying with local laws and platform terms.
+Stash is built for personal archiving, offline viewing, and saving content you have permission to keep. It does not bypass DRM or paywalls. Please respect creators' rights, local laws, and platform terms of service.
