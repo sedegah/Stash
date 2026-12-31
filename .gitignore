@@ -5,3 +5,16 @@ Cargo.lock
 .DS_Store
 Thumbs.db
 Stash logo (1).html
+
+# Cloudflare / Wrangler & local secrets
+.wrangler/
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+.secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+
